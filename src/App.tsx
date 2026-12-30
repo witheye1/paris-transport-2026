@@ -778,6 +778,24 @@ export default function App() {
                 </div>
               </div>
 
+              <a
+                href={POINTS_OF_SALE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${CARD} flex items-center justify-between px-5 py-4 hover:bg-[#EFF8FE] transition-all`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center text-[#0B6FBF]">
+                    <MapPin size={22} />
+                  </div>
+                  <div>
+                    <p className="text-[15px] font-bold">구매 가능한 역·창구 지도</p>
+                    <p className="text-xs text-[#5B6573]">IDFM 공식 지도로 이동</p>
+                  </div>
+                </div>
+                <ChevronRight size={20} className="text-[#8B95A1]" />
+              </a>
+
               {/* CDG Express 안내 (2027-03-28 개통) */}
               <div className={`${CARD} p-5 space-y-3`}>
                 <div className="flex items-start gap-3">
@@ -813,24 +831,6 @@ export default function App() {
                   <ChevronRight size={16} />
                 </button>
               </div>
-
-              <a
-                href={POINTS_OF_SALE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${CARD} flex items-center justify-between px-5 py-4 hover:bg-[#EFF8FE] transition-all`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center text-[#0B6FBF]">
-                    <MapPin size={22} />
-                  </div>
-                  <div>
-                    <p className="text-[15px] font-bold">구매 가능한 역·창구 지도</p>
-                    <p className="text-xs text-[#5B6573]">IDFM 공식 지도로 이동</p>
-                  </div>
-                </div>
-                <ChevronRight size={20} className="text-[#8B95A1]" />
-              </a>
 
               <a
                 href={MOBILE_NAVIGO_GUIDE_URL}
@@ -884,6 +884,9 @@ export default function App() {
                   닫기
                 </button>
               </div>
+              <p className="text-[12px] font-bold text-[#0B6FBF] flex items-center gap-1">
+                <ChevronRight size={14} /> 이미지가 옆으로 길어요. 좌우로 밀어서(스크롤) 보세요
+              </p>
               <div className="overflow-x-auto">
                 <img
                   src="/cdg-express-line.png"
