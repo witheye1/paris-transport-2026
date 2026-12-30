@@ -17,9 +17,9 @@ describe('calculateStrategies', () => {
     }
   });
 
-  it('월~일 한 주는 주간권 32.40€', () => {
+  it('월~일 한 주는 주간권 33.40€', () => {
     const r = rec({ ...base, dailyTrips: 4, arrivalDate: '2026-11-09', departureDate: '2026-11-15' });
-    expect(r.totalCost).toBeCloseTo(32.4, 2);
+    expect(r.totalCost).toBeCloseTo(33.4, 2);
   });
 
   it('당일 입출국은 공항 이동을 2회로 계산한다', () => {
@@ -35,8 +35,8 @@ describe('calculateStrategies', () => {
 
   it('실물카드 월~일: 도착일 RER + 이지카드 + 데쿠베르트 + 주간권', () => {
     const r = rec({ ...base, cardType: 'Physical', dailyTrips: 4, arrivalDate: '2026-11-09', departureDate: '2026-11-15' });
-    // 14(공항 RER) + 32.40(주간권) + 2(이지) + 5(데쿠베르트)
-    expect(r.totalCost).toBeCloseTo(53.4, 2);
+    // 14.90(공항 RER) + 33.40(주간권) + 2(이지) + 5(데쿠베르트)
+    expect(r.totalCost).toBeCloseTo(55.3, 2);
   });
 
   it('택시는 주간권이 있어도 별도 결제한다', () => {
@@ -44,7 +44,7 @@ describe('calculateStrategies', () => {
       ...base, bagOption: 'MultiCarrier', dailyTrips: 4,
       arrivalDate: '2026-11-09', departureDate: '2026-11-15',
     }).find(x => x.name === '최적 하이브리드')!;
-    // 주간권 32.40 + 택시 2회
+    // 주간권 33.40 + 택시 2회
     expect(r.totalCost).toBeCloseTo(PASS_PRICES.SEMAINE + PASS_PRICES.AIRPORT_TAXI * 2, 2);
   });
 
@@ -54,9 +54,9 @@ describe('calculateStrategies', () => {
       arrivalDate: '2026-11-10', departureDate: '2026-11-12',
     };
     const single = calculateStrategies(input).find(x => x.name === '1회권 조합')!;
-    // RER 2회(28) + 시내 5회(12.75)
+    // RER 2회(29.80) + 시내 5회(13.00)
     expect(single.totalCost).toBeCloseTo(PASS_PRICES.AIRPORT_RER * 2 + PASS_PRICES.SINGLE * 5, 2);
-    // 같은 주(화~목)이므로 주간권 32.40이 더 저렴
+    // 같은 주(화~목)이므로 주간권 33.40이 더 저렴
     expect(rec(input).totalCost).toBeCloseTo(PASS_PRICES.SEMAINE, 2);
   });
 });

@@ -47,7 +47,7 @@ const CARD_COMPARE_MAIN = [
   { label: '카드값', easy: '2€', dec: '5€' },
   { label: '이런 분께', easy: '도착일·짧은 이동, 1회권·일일권', dec: '4일 이상 체류, 주간권(월~일)' },
   { label: '명의', easy: '익명 (빌려줄 수 있음)', dec: '본인 명의 (사진 필수, 양도 불가)' },
-  { label: '공항 이동', easy: '공항 티켓(14€)을 따로 충전', dec: '주간권·월권은 공항 RER 포함(오를리발 제외)이라 따로 필요 없음' },
+  { label: '공항 이동', easy: '공항 티켓(14.90€)을 따로 충전', dec: '주간권·월권은 공항 RER 포함(오를리발 제외)이라 따로 필요 없음' },
 ];
 const CARD_COMPARE_MORE = [
   { label: '충전 가능', easy: '1회권, 일일권, 공항 티켓', dec: '일일권, 주간권, 월권' },
@@ -172,6 +172,7 @@ export default function App() {
 
   // 실물카드 비교표 '자세히 보기' 펼침 여부
   const [showCardCompare, setShowCardCompare] = useState(false);
+  const [showCdgMap, setShowCdgMap] = useState(false);
 
   // 날짜 유효성 체크: 도착일이 출발일보다 뒤에 있으면 true
   const isInvalidDate = useMemo(() => {
@@ -243,7 +244,7 @@ export default function App() {
             />
             <div>
               <h1 className="text-lg font-bold tracking-tight leading-tight">파리 여행 최적 교통권 추천</h1>
-              <p className="text-[10px] uppercase tracking-widest text-[#5B6573] font-semibold">2026 Edition ©외눈이</p>
+              <p className="text-[10px] uppercase tracking-widest text-[#5B6573] font-semibold">2027 Edition ©외눈이</p>
             </div>
           </div>
           <span className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-[#4E5968] bg-white rounded-full px-3 py-2 border border-[#191F28]/5">
@@ -700,7 +701,7 @@ export default function App() {
                     <ul className="text-sm space-y-1 list-disc list-inside text-[#191F28]/80">
                       <li>실물 나비고 데쿠베르트는 공항구매 불가, 증명사진 필수</li>
                       <li>파리 in/out날은 공항-시내 간 이동을 기본으로 계산하고, 위에서 선택한 당일 시내 이용 횟수(기본 0회)를 더해요</li>
-                      <li>택시는 2026 CDG 정액(우안 56€ 기준, 좌안은 65€)으로 산정 · 예약비 별도</li>
+                      <li>택시는 CDG 정액(2026 고시 기준 우안 56€, 좌안 65€)으로 산정 · 예약비 별도 · 2027 개정 시 달라질 수 있어요</li>
                       <li>요금은 {PRICE_BASIS_DATE} 기준이며 매년 1월에 바뀔 수 있어요</li>
                     </ul>
                   </div>
@@ -750,7 +751,7 @@ export default function App() {
 
               {showCardCompare && (
                 <ul className="bg-white rounded-2xl p-4 text-[12px] text-[#191F28]/75 space-y-1.5 list-disc list-inside shadow-[0_2px_10px_rgba(25,31,40,0.05)]">
-                  <li>공항 티켓(14€)과 1회권은 같은 이지카드에 동시에 담을 수 없어요. 공항 티켓을 다 쓴 뒤에 1회권을 충전하세요.</li>
+                  <li>공항 티켓(14.90€)과 1회권은 같은 이지카드·폰에 동시에 담을 수 없어요. 한쪽을 다 쓴 뒤 다른 쪽을 충전하거나, 공항 티켓은 폰(IDFM 앱)처럼 다른 기기에 따로 담으세요.</li>
                   <li>일일권은 공항 구간에서는 쓸 수 없어요. 공항 이동 비용은 따로 계산돼요.</li>
                   <li>데쿠베르트는 공항에서 살 수 없어요. 도착일에는 이지카드로 시내에 들어온 뒤 창구에서 만드세요(증명사진 필수).</li>
                   <li>주간권은 월요일 0시~일요일 24시까지만 유효해요.</li>
@@ -775,6 +776,42 @@ export default function App() {
                     발급이 안 될 수 있어요.
                   </p>
                 </div>
+              </div>
+
+              {/* CDG Express 안내 (2027-03-28 개통) */}
+              <div className={`${CARD} p-5 space-y-3`}>
+                <div className="flex items-start gap-3">
+                  <div className="shrink-0 w-10 h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center text-[#0B6FBF]">
+                    <TrainFront size={22} />
+                  </div>
+                  <div className="text-left space-y-1">
+                    <p className="text-[15px] font-bold">CDG Express (2027.3.28 개통 예정)</p>
+                    <p className="text-[13px] leading-relaxed text-[#191F28]/80">
+                      파리 동역과 CDG 공항 제2터미널을 정차 없이 <strong>약 20분</strong>에 잇는 직행 열차예요.
+                      매일 05시~24시, 15분 간격으로 다녀요.
+                    </p>
+                  </div>
+                </div>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[13px] text-left">
+                  <dt className="font-bold text-[#5B6573]">출발역</dt>
+                  <dd>파리 동역 (Paris-Gare de l&apos;Est)</dd>
+                  <dt className="font-bold text-[#5B6573]">도착역</dt>
+                  <dd>샤를 드 골 공항 (CDG) 제2터미널</dd>
+                  <dt className="font-bold text-[#5B6573]">요금</dt>
+                  <dd>편도 25€ · 왕복 42.50€ (16세 이하 동반 무료)</dd>
+                </dl>
+                <p className="text-[12px] leading-relaxed text-[#5B6573] text-left">
+                  나비고 이지·주간권으로 탈 수 없는 별도 티켓이에요. 이 앱의 요금 계산에는 포함하지 않았고,
+                  RER B(공항 티켓 14.90€)보다 비싸지만 빠르게 이동하고 싶을 때 참고하세요.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setShowCdgMap(true)}
+                  className="w-full flex items-center justify-between gap-2 bg-[#EFF8FE] rounded-2xl px-4 py-3 text-[13px] font-bold text-[#0B3C66] hover:bg-[#E4F2FC] transition-all"
+                >
+                  <span>노선도·환승 정보 보기</span>
+                  <ChevronRight size={16} />
+                </button>
               </div>
 
               <a
@@ -817,10 +854,55 @@ export default function App() {
         </div>
       </main>
 
+      <AnimatePresence>
+        {showCdgMap && (
+          <motion.div
+            key="cdg-map-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#191F28]/60 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="CDG Express 노선도"
+            onClick={() => setShowCdgMap(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.96, y: 12 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.96, y: 12 }}
+              className="w-full max-w-3xl bg-white rounded-3xl p-4 sm:p-5 space-y-3 shadow-xl"
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between">
+                <p className="text-[15px] font-bold">CDG Express 노선도</p>
+                <button
+                  type="button"
+                  onClick={() => setShowCdgMap(false)}
+                  className="px-3 py-1.5 rounded-full bg-[#EFF8FE] text-[12px] font-bold text-[#0B3C66] hover:bg-[#E4F2FC]"
+                >
+                  닫기
+                </button>
+              </div>
+              <div className="overflow-x-auto">
+                <img
+                  src="/cdg-express-line.png"
+                  alt="CDG Express: 파리 동역에서 샤를 드 골 공항까지, 북역은 도보 환승 가능"
+                  className="w-full min-w-[560px] h-auto rounded-2xl"
+                />
+              </div>
+              <p className="text-[12px] leading-relaxed text-[#5B6573]">
+                동역(Gare de l&apos;Est)과 북역(Gare du Nord)은 걸어서 환승할 수 있어요. 공항은 터미널 1~7 모두 연결되지만 CDG Express는 제2터미널에 정차해요.
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <footer className="border-t border-[#191F28]/5 py-10 bg-white/60">
         <div className="max-w-4xl mx-auto px-5 text-center space-y-4">
           <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-[#191F28]/40">
-            Paris Transport Optimizer &copy; 2026
+            Paris Transport Optimizer &copy; 2027
           </p>
           <div className="flex justify-center gap-8 text-[#191F28]/20">
             <TrainFront size={24} />
