@@ -38,14 +38,14 @@ export interface StrategyResult {
 }
 
 /** 요금 기준일 - 매년 1월에 개정되므로 갱신 시 이 값과 아래 가격을 같이 수정하세요. */
-export const PRICE_BASIS_DATE = '2026-01-01';
+export const PRICE_BASIS_DATE = '2027-01-01';
 
 export const PASS_PRICES = {
-  SINGLE: 2.55,
-  JOUR: 12.30,
-  SEMAINE: 32.40,
-  AIRPORT_RER: 14.00,
-  /** 2026 파리 택시 CDG 정액(우안 56€ / 좌안 65€) 중 우안 기준. 예약비(4~7€)는 별도 */
+  SINGLE: 2.60,
+  JOUR: 12.60,
+  SEMAINE: 33.40,
+  AIRPORT_RER: 14.90,
+  /** 파리 택시 CDG 정액(2026 고시 기준, 우안 56€ / 좌안 65€) 중 우안 기준. 2027 고시 확인 전까지 유지. 예약비(4~7€)는 별도 */
   AIRPORT_TAXI: 56.00,
   AIRPORT_TAXI_LEFT_BANK: 65.00,
 };
